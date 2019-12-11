@@ -57,7 +57,7 @@ For my Linnstrument, this results in much more consistency of velocities when I'
 
 ## Pressure Attack Curve
 
-Because of the hard surface of the Linnstrument, the finger can bounce back, creating a rather unnatural curve in the Z axis, affecting the Loudness parameter.  To accommodate this, a pressure attack envelope is implemented, with the following 3 stages:
+Because of the hard surface of the Linnstrument, the finger can bounce back, creating a rather unnatural curve in the Z axis, affecting the Loudness parameter.  To accommodate this, a pressure attack curve is implemented, with the following 3 stages:
 
 1. For the first stage (currently 100ms), if the value is over 50%, only the maximum Z value is kept, including velocity/1.25 as a possible input for choosing the maximum, or use the current pressure if we have not ever exceeded 50%.
 2. For the second stage (currently 200ms), if the value during stage one was over 50%, interpolate from that maximum to the current pressure, or use the current pressure if the current pressure is greater than the max from stage one.
