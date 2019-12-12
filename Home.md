@@ -37,7 +37,7 @@ CC Faders are now linked, so that if the fader for a particular CC is changed in
 
 This allows you to use the low row to adjust the center (neutral output) for Timbre/Y or Loudness/Z while you are playing.  Because the links are respected across splits (as long as the output channels match up for both splits, this also allows you to set up a set up a split of faders that control the neutral outputs for both Timbre/Y and Loudness/Z of the other split.
 
-## Changes to Pressure Neutral Values and Slew
+## Changes to Pressure Note-Off and Slew
 
 In the standard Linnstrument firmware (v 2.22), the Loudness/Z value is reset to zero at note release and also prior to sending the note-on message. The actual non-zero pressure value is then sent immediately following the note-on message. For many software synthesizers, this blunts the attack when Loudness is controlling oscillator gain (volume) or filter cutoff frequency, because in many synths the linked modulation does not respond quickly enough.  Also, when the key is released, the gain gets pushed to zero or the filter is completely closed, instead of following the synth patch's default ADSR release curve.
 
