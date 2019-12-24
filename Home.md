@@ -55,11 +55,38 @@ I've experienced some inconsistency of note velocities when using the velocity c
 
 For my Linnstrument, this results in much more consistency of velocities when I'm tapping out repeated notes on the same pad.
 
-## Pressure Attack Curve
+## Improved Note Attack
 
-Because of the hard surface of the Linnstrument, the finger can bounce back, creating a rather unnatural curve in the Z axis, affecting the Loudness parameter.  To accommodate this, a pressure attack curve is implemented, with the following 3 stages:
+### Reset cell's slew before starting new note
 
-1. For the first stage (currently 100ms), if the value is over 50%, only the maximum Z value is kept, including velocity/1.25 as a possible input for choosing the maximum, or use the current pressure if we have not ever exceeded 50%.
-2. For the second stage (currently 200ms), if the value during stage one was over 50%, interpolate from that maximum to the current pressure, or use the current pressure if the current pressure is greater than the max from stage one.
-3. For the third stage (any thing after 300ms after note-on), simply use the current pressure.
+With the default Linnstrument firmware, when a new note is started, the Z and Y values will start slewing from the value of the previous note that was played on the same cell. This is especially problematic when using pressure to control gain or filter cutoff, leading to dull attacks as the pressure value slews from the previous note's low to the new note's initial value.
 
+This is fixed by resetting the "previous" values for the cell when a new note is started.
+
+### Velocity-to-Volume
+
+The Linnstrument's velocity-detection code is very fast, which means that it trigger the new note before the Z pressure has reached maximum value.  The code is able to estimate a good value for velocity by integrating the slope of changes in Z pressure over time.  This works great for velocity, but it means that the Z pressure sometimes has not yet reached musician's intended value at the time that "note-on" is sent.  This can, again, lead to dulled attacks.
+
+To address this, the detected velocity value is used to estimate the desired pressure for the first moments of the note, as defined by the pressure attack curve (below).
+
+### Pressure Attack Curve
+
+Using velocity to estimate pressure works well for the initial attack, but eventually we need to actually use the real pressure.
+
+1. For the first stage (currently 50ms), if the value is over 50%, always use the maximum pressure that was detected during the first stage.  The pressure estimated from velocity is also considered for choosing the max.
+2. For the second stage (currently 100ms), interpolate to the current pressure (if we used a max during the first stage).
+3. For the remaining note duration, simply use the current pressure.
+
+Note: if the pressure is under 50%, the attack curve is not used.
+
+## Cell Animations
+
+Animations provide a great opportunity to visualize current Z and Y values.  The current speed modulation is very subtle, though, and may go unnoticed.  This modification ramps up the effect.
+
+* If we are sending Y, then use Y for speed and Z for size of animation.
+* If only sending Z, use Z for both size and speed.
+* If only sending Y, use Y for speed only and use constant size.
+* If sending neither Y or Z, use constant size and constant speed.
+* Idea for a further improvement: If not sending Y or Z, it might be nice to use velocity to affect size, speed, or both.
+
+Also, the "same note" highlighting is enabled for all animations except "note".
