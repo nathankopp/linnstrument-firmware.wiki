@@ -1,6 +1,6 @@
 # Linnstrument Firmware Customizations
 
-## Additional Curves for Timbre/Y and Loudness/Z
+## Forgiving Curves for Timbre/Y and Loudness/Z
 
 Both Timbre/Y and Loudness/Z by default respond to a linear curve. This makes it difficult to play consistently, since it is difficult to consistently hit the same place on each pad, and it is difficult to press all keys with equal pressure. This is especially true when using multiple fingers.
 
@@ -9,6 +9,11 @@ The Timbre/Y axis provides some help with the "relative mode" toggle. However, i
 The Loudness/Z axis also provides the global aftertouch option, but this only works if you want the default value to be zero (0).  If you want to use pressure to control volume for note fade in and fade out, this option is not effective.  Also, with this being a global setting, it is not useful if it is desired in one split but not the other split.
 
 This custom firmware provides two custom curves that are more forgiving than the standard linear curve, and more flexible than the global aftertouch option.
+
+To activate these new curves, you use row 4 for the "Timbre/Y" and "Loundness/Z" columns in the "Per-Split Settings".  For my firmware, the default is to use the cubic curve for both.  Tapping the cell will cycle through the settings:
+Cell=Off: Normal linear curve
+Cell=Main: Cubic curve
+Cell=Accent: Aftertouch curve
 
 ### Piecewise Cubic Curve
 
@@ -36,6 +41,8 @@ The Aftertouch Curve allows aftertouch-style behavior to be applied on a per-spl
 CC Faders are now linked, so that if the fader for a particular CC is changed in one split, it can affect the display of a fader in a different spit that is tied to the same CC+channel.  Also, the center points for both Timbre/Y and Loudness/Z will be automatically updated if they are linked to the same CC+channel as the slider.
 
 This allows you to use the low row to adjust the center (neutral output) for Timbre/Y or Loudness/Z while you are playing.  Because the links are respected across splits (as long as the output channels match up for both splits, this also allows you to set up a set up a split of faders that control the neutral outputs for both Timbre/Y and Loudness/Z of the other split.
+
+One great way to use this feature with Cubic Curves (see above) is to create a split with one side showing faders.  You really only need to allocate 2-3 rows to the split, because the Linnstrument gives sub-cell resolution.  Configure the faders to match the same CC as your Timbre/Y and Pressure/Z sends. Then, when you move the faders, it will move the output value of the center.  This is especially useful when controlling filter cutoff (74) with the Y axis. With the slider you control the neutral cutoff value for all notes, and then use the Y expression to adjust each note above or below the neutral value.
 
 ## Changes to Pressure Note-Off and Slew
 
