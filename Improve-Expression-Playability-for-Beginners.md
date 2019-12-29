@@ -10,6 +10,12 @@ Especially for beginners, consistently hitting the vertical center of a pad can 
 
 My solution is to introduce two additional curves/modes for the Timbre/Y output.
 
+To activate these new curves, you use row 4 for the "Timbre/Y" column in the "Per-Split Settings".  For my firmware, the default is to use the cubic curve.  Tapping the cell will cycle through the settings:
+Cell=Off: Normal linear curve
+Cell=Main: Cubic curve
+Cell=Accent: Aftertouch curve
+
+
 ## Cubic Timbre/Y - "the sweet spot"
 
 The first output curve creates "sweet spot" in the center of the pad by using a piecewise cubic curve.  The setup for the user is similar to "relative" in that the user can choose the "neutral" output CC value that should be output when the sweet spot is pressed.  This mode also complies with the "low" and "high" CC values chosen by the user, which will correspond to the bottom or top of the pad, respectively.
@@ -32,6 +38,12 @@ The "neutral/center" value is ignored for this mode, but "low" and "high" are ob
 
 Just as hitting the center of the pad can be difficult for consistent Timbre/Y expression, it can be difficult (especially for beginners) to achieve a consistent pressure for controlling the Loudness/Z expression parameter.
 
+To activate these new curves, you use row 4 for the "Loudness/Z" column in the "Per-Split Settings".  For my firmware, the default is to use the cubic curve.  Tapping the cell will cycle through the settings:
+Cell=Off: Normal linear curve
+Cell=Main: Cubic curve
+Cell=Accent: Aftertouch curve
+
+
 ## Cubic Loudness/Z - "the sweet spot"
 
 Just as with Timbre/Y, I've implemented a piecewise-cublic curve to create a center sweet-spot.  The actual amount of pressure needed to find the the sweet spot is controlled by the global Pressure Sensitivity setting.  (As such, this curve works in conjunction with the existing sensitivity curves and is not actually a replacement for that feature.)
@@ -52,12 +64,32 @@ First, some precision is lost, producing "stepping" in the output.  Internally, 
 
 The Loudness/Z parameter suffers less from this problem, because a 10-bit number is used instead of only 7 bits.  The curves are applied to the 10-bit input and only converted down to 7-bit when necessary.  This reduces the stepping problem.
 
-# Technical Details
-
 The second downside is that these curves allow "sloppy" playing.  I argue that this improves the playability of the instrument, making it more accessible to beginners.
+
 
 ## Other Considerations
 
 I'm considering adding a "parabolic" curve, which will produce a smaller sweet spot. This might be a good happy compromise between the default linear response and the loss of precision caused by the piecewise-cubic curve.
 
+
+# Technical Details
+
+In the standard firmware Timbre/Y responds to a linear curve, and Loudness/Z respond to one of three curves (low, medium, and high sensitivity).
+
+### Piecewise Cubic Curve
+
+The purpose of this curve is to create a "sweet spot" at the center pressure, and slowly blend into progressively more slope as the pressure increases or decreases.
+
+The basic formula is: f(x) = (c-b)/(a^3) * (a-x)^3 + b
+where:
+* x = input (actually this is the Y or Z value)
+* a = desired center of input (such as 508 for Pressure/Z or 64 for Timbre/Y)
+* b = desired center for output
+* c = desired output when input == 0
+
+This produces the first half of the piecewise curve (from input=0 to input=a).  To produce the second half, this formula is mirrored around the center point (a,b), such that a' = max-a; b'=max-b; c'=max-c and input' = max-input.
+
+If "relative" is enabled for the Timbre/Y axis, then the initial touch Y location is used for "a" in the formula.  For pressure, the center point of 508 is currently always used.
+
+Like with the "relative" mode for Timbre/Y, the cubic curve allows the user to select a desired center or neutral for the output.  Because of this, a Center (C) setting has been added to the Low (L) and High (H) settings for both axes.  For Timbre/Y, this value is the same as the relative center. For Loudness/Z, this is a new value.  Now, when you access the "Range Limits" hidden settings, you will see L, C, and H (for Low, Center, and High) instead of only L and H.
 
