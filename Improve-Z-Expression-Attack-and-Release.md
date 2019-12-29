@@ -62,4 +62,7 @@ Two changes were made to the release behavior.
 
 Combined, this voids setting the Loudness/Z parameter to zero during note release.
 
-## Concerns
+## Considerations
+
+While these modifications work very well for the instruments that I use, I have not tested these changes extensively for all kinds of software instruments and setups. I suspect that these changes will be positive and desired in all circumstances, so did not bother to create any way to enable or disable these modifications. As such, there might be side effects that negatively impact how existing Linnstrument musicians use the controller. If these changes were to be embraced by the official firmware, it would require significant testing by the community, and maybe some changes would need to be configurable to allow reverting to the previous behavior in some circumstances.
+
