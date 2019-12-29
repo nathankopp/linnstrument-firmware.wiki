@@ -1,6 +1,12 @@
+# Overview
+
+Playing the Linnstrument can be a bit intimidating for beginners.  Depending on how mappings are set up in the virtual instrument for Pressure/Z and Timbre/Y, it may be difficult for players to hit pads consistently in the center (Y) and it may also be difficult for players to exert a consistent pressure (Z) while playing a string of notes.  This can lead to poor-sounding performances.
+
+I customized the firmware in my Linnstrument to make both of these more forigiving, so that I, and hopefully other beginners, can start achieving good-sounding and still highly expressive performances more quickly.
+
 # More Forgiving Control of Timbre/Y
 
-Especially for beginners, consistently hitting the vertical center of a pad is difficult.  The Linnstrument provides a "relative" mode for Timbre/Y that is intended to help with this, but I found that "relative" mode did not meet my needs.  Relative mode suffers from three issues: 1) The Y coordinate of the initial finger press is not necessarily the Y coordinate where the pressure will be once the note is fully pressed; 2) I can't start the note with a value other than the relative-mode's center; and 3) If my initial press is too high in the pad, the upper range is clipped, whereas if my initial press is too low in the pad, some of the lower range is clipped.
+Especially for beginners, consistently hitting the vertical center of a pad can be difficult.  The Linnstrument provides a "relative" mode for Timbre/Y that is intended to help with this, but I found that "relative" mode did not meet my needs.  Relative mode suffers from three issues: 1) The Y coordinate of the initial finger press is not necessarily the Y coordinate where the pressure will be once the note is fully pressed; 2) I can't start the note with a value other than the relative-mode's center; and 3) If my initial press is too high in the pad, the upper range is clipped, whereas if my initial press is too low in the pad, some of the lower range is clipped.
 
 My solution is to introduce two additional curves/modes for the Timbre/Y output.
 
@@ -33,5 +39,6 @@ The second downside is that these curves allow "sloppy" playing.  I argue that t
 I'm considering adding a "parabolic" curve, which will produce a smaller sweet spot. This might be a good happy compromise between the default linear response and the loss of precision caused by the piecewise-cubic curve.
 
 # More-Forgiving Loudness/Z
+
 
 
