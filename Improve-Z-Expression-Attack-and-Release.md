@@ -11,14 +11,21 @@ One obvious mapping for pressure (Z expression) is the gain or volume of for the
 I've made a few changes to allow the Linnstrument to work with fast-attack sounds:
 
 1. Reset cell's pressure slew before starting new note
-2. Velocity-to-Volume
-3. Pressure Attack Curve
+2. Improved velocity consistency
+3. Velocity-to-Volume
+4. Pressure Attack Curve
 
 ## Reset cell's slew before starting new note
 
 With the standard Linnstrument firmware, when a new note is started, the Z and Y values will start slewing from the value of the previous note that was played on the same cell. This is especially problematic when using pressure to control gain or filter cutoff, leading to dull attacks as the pressure value slews from the previous note's low to the new note's initial value.
 
 This is fixed by resetting the "previous" values for the cell when a new note is started.
+
+## Improved Velocity Consistency
+
+I've experienced some inconsistency of note velocities when using the velocity calculation of the standard firmware (v 2.22). Occasionally, the official formula creates velocity values that are much too small. To improve the situation (at least for my Linnstrument 128 device), I've implemented a minor change where the current pressure measured at note-on time is used as a lower limit for the note velocity.  In other words, new_velocity = max( old_velocity, velocity_from_pressure), where velocity_from_pressure = pressure*1.25.  The constant 1.25 is just a guess. Probably a better value can be found with more experimentation.
+
+For my Linnstrument, this results in much more consistency of velocities when I'm tapping out repeated notes on the same pad.
 
 ## Send Pressure Before Note-On
 
