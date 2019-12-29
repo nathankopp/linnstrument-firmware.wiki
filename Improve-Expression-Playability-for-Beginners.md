@@ -14,9 +14,11 @@ My solution is to introduce two additional curves/modes for the Timbre/Y output.
 
 The first output curve creates "sweet spot" in the center of the pad by using a piecewise cubic curve.  The setup for the user is similar to "relative" in that the user can choose the "neutral" output CC value that should be output when the sweet spot is pressed.  This mode also complies with the "low" and "high" CC values chosen by the user, which will correspond to the bottom or top of the pad, respectively.
 
-Cubic Timbre/Y mode works especially well if you are modulating a LPF cutoff with your Y axis to add expression over mostly-consistent notes.  This curve makes it easy to achieve consistency at the neutral setting for your cutoff for the majority of your played notes, while still allowing you to easily push the cutoff up or down while sustaining a note, or even play notes with the cutoff starting anwhere within the selected range.
+Cubic Timbre/Y mode works especially well if you are modulating a LPF cutoff with your Y axis to add expression over mostly-consistent notes.  This curve makes it easy to achieve consistency at the neutral setting for your cutoff for the majority of your played notes, while still allowing you to easily push the cutoff up or down while sustaining a note, or even play notes with the cutoff starting anywhere within the selected range.
 
 You can also couple this with the "CC Fader Interactions" feature below to adjust the "neutral" CC value during your performance!
+
+Note that a third configuration parameter has been added to the Low and High ("L" and "H" CC values). The new configuration parameter is labeled "N" for Neutral.  This is a redundant place to control the value that is selected when long-pressing the "relative" switch when using the standard firmware.  This redundant method of controlling this setting was introduced to create more consistency in the UX, especially with respect to the additions to Pressure/Z (see below).
 
 ## Aftertouch Timbre/Y - "only the top"
 
@@ -30,6 +32,15 @@ The "neutral/center" value is ignored for this mode, but "low" and "high" are ob
 
 Just as hitting the center of the pad can be difficult for consistent Timbre/Y expression, it can be difficult (especially for beginners) to achieve a consistent pressure for controlling the Loudness/Z expression parameter.
 
+## Cubic Loudness/Z - "the sweet spot"
+
+Just as with Timbre/Y, I've implemented a piecewise-cublic curve to create a center sweet-spot.  The actual amount of pressure needed to find the the sweet spot is controlled by the global Pressure Sensitivity setting.  (As such, this curve works in conjunction with the existing sensitivity curves and is not actually a replacement for that feature.)
+
+The addition of the curve requires that the user select center/neutral output CC value, which will be sent when we are in the sweet spot.  To achieve this, a third configuration parameter has been added to the Low and High ("L" and "H" CC values). The new configuration parameter is labeled "N" for Neutral.
+
+## Aftertouch Timbre/Y - "after the press"
+
+This option is nearly redundant with the global aftertouch setting.  However, I think this is preferred, since it allows aftertouch to be enabled on a per-split basis.  Thus, you can have one split that uses a standard linear pressure to control volume (such as for an ambient pad), and a different split with a constant volume that uses aftertouch-style pressure to introduce a layered effect, such as adding bit-crush or distortion to a lead synth.
 
 # Downsides and Other Considerations
 
@@ -40,6 +51,8 @@ There are a few downsides to these new curves.
 First, some precision is lost, producing "stepping" in the output.  Internally, the Linnstrument computes a value of 0..127 (a total of 128 steps) for each cell's vertical span when controlling Timbre/Y.  When one of these custom output curves is applied, we do not fully utilize all 128 steps. For example, with the "aftertouch" mode, the bottom 80% or so are completely ignored, and the top 20% are mapped to the CC output range.  Similarly, when a sweet spot is created in the center, the top and bottom have fewer raw steps to work with.  This can lead to some "stepping" in the output.  In my experience, it is worth it to lose this precision in order to gain consistency in note output.
 
 The Loudness/Z parameter suffers less from this problem, because a 10-bit number is used instead of only 7 bits.  The curves are applied to the 10-bit input and only converted down to 7-bit when necessary.  This reduces the stepping problem.
+
+# Technical Details
 
 The second downside is that these curves allow "sloppy" playing.  I argue that this improves the playability of the instrument, making it more accessible to beginners.
 
