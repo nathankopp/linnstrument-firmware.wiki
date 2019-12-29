@@ -1,0 +1,37 @@
+# More Forgiving Control of Timbre/Y
+
+Especially for beginners, consistently hitting the vertical center of a pad is difficult.  The Linnstrument provides a "relative" mode for Timbre/Y that is intended to help with this, but I found that "relative" mode did not meet my needs.  Relative mode suffers from three issues: 1) The Y coordinate of the initial finger press is not necessarily the Y coordinate where the pressure will be once the note is fully pressed; 2) I can't start the note with a value other than the relative-mode's center; and 3) If my initial press is too high in the pad, the upper range is clipped, whereas if my initial press is too low in the pad, some of the lower range is clipped.
+
+My solution is to introduce two additional curves/modes for the Timbre/Y output.
+
+## Cubic Timbre/Y - "the sweet spot"
+
+The first output curve creates "sweet spot" in the center of the pad by using a piecewise cubic curve.  The setup for the user is similar to "relative" in that the user can choose the "neutral" output CC value that should be output when the sweet spot is pressed.  This mode also complies with the "low" and "high" CC values chosen by the user, which will correspond to the bottom or top of the pad, respectively.
+
+Cubic Timbre/Y mode works especially well if you are modulating a LPF cutoff with your Y axis to add expression over mostly-consistent notes.  This curve makes it easy to achieve consistency at the neutral setting for your cutoff for the majority of your played notes, while still allowing you to easily push the cutoff up or down while sustaining a note, or even play notes with the cutoff starting anwhere within the selected range.
+
+You can also couple this with the "CC Fader Interactions" feature below to adjust the "neutral" CC value during your performance!
+
+## Aftertouch Timbre/Y - "only the top"
+
+The second output curve acts more like the pressure "aftertouch" mode.  Only the top 20% or so of the pad matters.  The lower 80% of the pad always sends the "low" CC value, and the top 20% of the pad provides a linear response from "low" to "high".
+
+Aftertouch-style Timbre/Y mode works especially well if you are modulating effects that are normally ZERO and commonly modulated by the "Mod Wheel", such as vibrato.  In this mode, it's very easy to ensure that you are sending zero by trying to hit the bottom half of the pad.  But once the note is playing, you can easily push into the upper range to engage the connected effect.
+
+The "neutral/center" value is ignored for this mode, but "low" and "high" are obeyed.
+
+## Downsides
+
+There are a few downsides to this method.
+
+First, some precision is lost, producing "stepping" in the output.  Internally, the Linnstrument computes a value of 0..127 (a total of 128 steps) for each cell's vertical span.  When one of these custom curves is applied, we do not fully utilize all 128 steps. For example, with the "aftertouch" mode, the bottom 80% or so are completely ignored, and the top 20% are mapped to the CC output range.  Similarly, when a sweet spot is created in the center, the top and bottom have fewer raw steps to work with.  This can lead to some "stepping" in the output.  In my experience, it is worth it to lose this precision in order to gain consistency in note output.
+
+The second downside is that these curves allow "sloppy" playing.  I argue that this improves the playability of the instrument, making it more accessible to beginners.
+
+## Other Considerations
+
+I'm considering adding a "parabolic" curve, which will produce a smaller sweet spot. This might be a good happy compromise between the default linear response and the loss of precision caused by the piecewise-cubic curve.
+
+# More-Forgiving Loudness/Z
+
+
