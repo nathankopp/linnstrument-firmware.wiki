@@ -76,9 +76,9 @@ I'm considering adding a "parabolic" curve, which will produce a smaller sweet s
 
 In the standard firmware Timbre/Y responds to a linear curve, and Loudness/Z respond to one of three curves (low, medium, and high sensitivity).
 
-### Piecewise Cubic Curve
+## Piecewise Cubic Curve
 
-The purpose of this curve is to create a "sweet spot" at the center pressure, and slowly blend into progressively more slope as the pressure increases or decreases.
+The Piecewise Cubic Curve creates a "sweet spot" at the center of the input, and slowly blend into progressively more slope as the input increases or decreases.
 
 The basic formula is: f(x) = (c-b)/(a^3) * (a-x)^3 + b
 where:
@@ -91,5 +91,5 @@ This produces the first half of the piecewise curve (from input=0 to input=a).  
 
 If "relative" is enabled for the Timbre/Y axis, then the initial touch Y location is used for "a" in the formula.  For pressure, the center point of 508 is currently always used.
 
-Like with the "relative" mode for Timbre/Y, the cubic curve allows the user to select a desired center or neutral for the output.  Because of this, a Center (C) setting has been added to the Low (L) and High (H) settings for both axes.  For Timbre/Y, this value is the same as the relative center. For Loudness/Z, this is a new value.  Now, when you access the "Range Limits" hidden settings, you will see L, C, and H (for Low, Center, and High) instead of only L and H.
+Like with the "relative" mode for Timbre/Y, the cubic curve allows the user to select a desired center or neutral for the output.  Because of this, a Neutral (N) setting has been added to the Low (L) and High (H) settings for both axes.  For Timbre/Y, this value is the same as the relative center. For Loudness/Z, this is a new value.  Now, when you access the "Range Limits" hidden settings, you will see L, N, and H (for Low, Neutral, and High) instead of only L and H.
 
