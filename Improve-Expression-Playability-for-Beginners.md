@@ -26,19 +26,25 @@ Aftertouch-style Timbre/Y mode works especially well if you are modulating effec
 
 The "neutral/center" value is ignored for this mode, but "low" and "high" are obeyed.
 
+# More-Forgiving Loudness/Z
+
+Just as hitting the center of the pad can be difficult for consistent Timbre/Y expression, it can be difficult (especially for beginners) to achieve a consistent pressure for controlling the Loudness/Z expression parameter.
+
+
+# Downsides and Other Considerations
+
 ## Downsides
 
-There are a few downsides to this method.
+There are a few downsides to these new curves.
 
-First, some precision is lost, producing "stepping" in the output.  Internally, the Linnstrument computes a value of 0..127 (a total of 128 steps) for each cell's vertical span.  When one of these custom curves is applied, we do not fully utilize all 128 steps. For example, with the "aftertouch" mode, the bottom 80% or so are completely ignored, and the top 20% are mapped to the CC output range.  Similarly, when a sweet spot is created in the center, the top and bottom have fewer raw steps to work with.  This can lead to some "stepping" in the output.  In my experience, it is worth it to lose this precision in order to gain consistency in note output.
+First, some precision is lost, producing "stepping" in the output.  Internally, the Linnstrument computes a value of 0..127 (a total of 128 steps) for each cell's vertical span when controlling Timbre/Y.  When one of these custom output curves is applied, we do not fully utilize all 128 steps. For example, with the "aftertouch" mode, the bottom 80% or so are completely ignored, and the top 20% are mapped to the CC output range.  Similarly, when a sweet spot is created in the center, the top and bottom have fewer raw steps to work with.  This can lead to some "stepping" in the output.  In my experience, it is worth it to lose this precision in order to gain consistency in note output.
+
+The Loudness/Z parameter suffers less from this problem, because a 10-bit number is used instead of only 7 bits.  The curves are applied to the 10-bit input and only converted down to 7-bit when necessary.  This reduces the stepping problem.
 
 The second downside is that these curves allow "sloppy" playing.  I argue that this improves the playability of the instrument, making it more accessible to beginners.
 
 ## Other Considerations
 
 I'm considering adding a "parabolic" curve, which will produce a smaller sweet spot. This might be a good happy compromise between the default linear response and the loss of precision caused by the piecewise-cubic curve.
-
-# More-Forgiving Loudness/Z
-
 
 
