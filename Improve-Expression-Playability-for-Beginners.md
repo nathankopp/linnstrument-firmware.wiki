@@ -1,8 +1,8 @@
 # Overview
 
-Playing the Linnstrument can be a bit intimidating for beginners.  Depending on how mappings are set up in the virtual instrument for Pressure/Z and Timbre/Y, it may be difficult for players to hit pads consistently in the center (Y) and it may also be difficult for players to exert a consistent pressure (Z) while playing a string of notes.  This can lead to poor-sounding performances.
+Achieving accuracy for the Y and Z expression on the Linnstrument can sometimes be difficult for beginners.  It can be difficult for players to hit pads consistently in the center (Y) and it may also be difficult for players to exert a consistent pressure (Z), especially while when playing a sequence of notes using multiple fingers.
 
-I customized the firmware in my Linnstrument to make both of these more forigiving, so that I, and hopefully other beginners, can start achieving good-sounding and still highly expressive performances more quickly.
+Disabling expression or reducing the range of expression control (by changing Low and High values) can make things easier for beginners, but it reduces the level of expression that can be achieved. I've customized the firmware of my Linnstrument to make both of these expression inputs more forgiving, so that I (and hopefully other beginners) can more easily achieve great-sounding performances without sacrificing expression control.
 
 # More Forgiving Control of Timbre/Y
 
