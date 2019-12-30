@@ -74,7 +74,11 @@ I'm considering adding a "parabolic" curve, which will produce a smaller sweet s
 
 # Technical Details
 
-In the standard firmware Timbre/Y responds to a linear curve, and Loudness/Z respond to one of three curves (low, medium, and high sensitivity).
+In the standard Linnstrument firmware, Timbre/Y responds linearly to the input, while Loudness/Z responds to one of three sensitivity curves (low, medium, and high).  The new output curves occur later in the chain, when the MIDI values are sent.  As such, these new options work together with the global pressure sensitivity setting, and should not be considered to be a replacement for that setting.
+
+## Side-Effect on Low-Row XYZ Control
+
+As part of this change, the way "relative mode" is handled, as well as the range remapping for Low and High values, is now handled in the MIDI output section instead of during input.  This means that Low-Row XYZ control is no longer affected by either "relative mode" or by the Low and High CC settings, and instead uses raw finger position and the full 0..127 range.
 
 ## Piecewise Cubic Curve
 
