@@ -76,12 +76,6 @@ I'm considering adding a "parabolic" curve, which will produce a smaller sweet s
 
 In the standard Linnstrument firmware, Timbre/Y responds linearly to the input, while Loudness/Z responds to one of three sensitivity curves (low, medium, and high).  The new output curves occur later in the chain, when the MIDI values are sent.  As such, these new options work together with the global pressure sensitivity setting, and should not be considered to be a replacement for that setting.
 
-## Low-Row XYZ Control
-
-Due to the current method of implementation (and because of the way the currently Linnstrument code is structured), there is some inconsistency with how the Low Row is handled when set to "XYZ=CC16=18" mode.  In this mode, the Y expression of the low row takes into account relative mode, low/high CC value range, and the selected per-split output curve.  However, the Z expression of the low row will NOT take into account low/high CC value range or the selected per-split output curve.
-
-This is an area for improvement, but making the behavior consistent for Y and Z will likely require breaking backwards compatiblity with the standard Linnstrument firmware.  In the standard firmware, the low/high range affects the the low row regarding Y, but not regarding Z.  The new curves are computed in the same part of the code where the low/high range is applied, which is why they share the same inconsistency.  Making this behavior consistent for curves will also need to affect whether or not the low/high CC value range affects bot Y and Z or neither Y and Z for low row XYZ mode.
-
 ## Piecewise Cubic Curve
 
 The Piecewise Cubic Curve creates a "sweet spot" at the center of the input, and slowly blend into progressively more slope as the input increases or decreases.
@@ -98,4 +92,10 @@ This produces the first half of the piecewise curve (from input=0 to input=a).  
 If "relative" is enabled for the Timbre/Y axis, then the initial touch Y location is used for "a" in the formula.  For pressure, the center point of 508 is currently always used.
 
 Like with the "relative" mode for Timbre/Y, the cubic curve allows the user to select a desired center or neutral for the output.  Because of this, a Neutral (N) setting has been added to the Low (L) and High (H) settings for both axes.  For Timbre/Y, this value is the same as the relative center. For Loudness/Z, this is a new value.  Now, when you access the "Range Limits" hidden settings, you will see L, N, and H (for Low, Neutral, and High) instead of only L and H.
+
+## Low-Row XYZ Control
+
+Due to the current method of implementation (and because of the way the currently Linnstrument code is structured), there is some inconsistency with how the Low Row is handled when set to "XYZ=CC16=18" mode.  In this mode, the Y expression of the low row takes into account relative mode, low/high CC value range, and the selected per-split output curve.  However, the Z expression of the low row will NOT take into account low/high CC value range or the selected per-split output curve.
+
+This is an area for improvement, but making the behavior consistent for Y and Z will likely require breaking backwards compatibility with the standard Linnstrument firmware.  In the standard firmware, the low/high range affects the the low row regarding Y, but not regarding Z.  The new curves are computed in the same part of the code where the low/high range is applied, which is why they share the same inconsistency.  Making this behavior consistent for curves will also need to affect whether or not the low/high CC value range affects bot Y and Z or neither Y and Z for low row XYZ mode.
 
