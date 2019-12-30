@@ -33,7 +33,7 @@ In the standard Linnstrument firmware, a Loudness/Z value of zero is sent just p
 
 To address this, the actual (non-zero) initial pressure value is sent both immediately before and immediately after the note-on message.
 
-### Velocity-to-Volume
+## Velocity-to-Volume
 
 The Linnstrument's hit-detection code is very fast. By calcuating the slope (derivative) of the pressure change, the Linnstrument accurately estimates the velocity without needing to wait for maximum pressure. This produces quick response, ut it also means that the Z pressure sometimes has not yet reached musician's intended value at the time that "note-on" is sent.  This can also lead to dulled attacks.
 
