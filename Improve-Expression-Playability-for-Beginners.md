@@ -76,9 +76,11 @@ I'm considering adding a "parabolic" curve, which will produce a smaller sweet s
 
 In the standard Linnstrument firmware, Timbre/Y responds linearly to the input, while Loudness/Z responds to one of three sensitivity curves (low, medium, and high).  The new output curves occur later in the chain, when the MIDI values are sent.  As such, these new options work together with the global pressure sensitivity setting, and should not be considered to be a replacement for that setting.
 
-## Side-Effect on Low-Row XYZ Control
+## Low-Row XYZ Control
 
-As part of this change, the way "relative mode" is handled, as well as the range remapping for Low and High values, is now handled in the MIDI output section instead of during input.  This means that Low-Row XYZ control is no longer affected by either "relative mode" or by the Low and High CC settings, and instead uses raw finger position and the full 0..127 range.
+Due to the current method of implementation (and because of the way the currently Linnstrument code is structured), there is some inconsistency with how the Low Row is handled when set to "XYZ=CC16=18" mode.  In this mode, the Y expression of the low row takes into account relative mode, low/high CC value range, and the selected per-split output curve.  However, the Z expression of the low row will NOT take into account low/high CC value range or the selected per-split output curve.
+
+This is an area for improvement, but making the behavior consistent for Y and Z will likely require breaking backwards compatiblity with the standard Linnstrument firmware.  In the standard firmware, the low/high range affects the the low row regarding Y, but not regarding Z.  The new curves are computed in the same part of the code where the low/high range is applied, which is why they share the same inconsistency.  Making this behavior consistent for curves will also need to affect whether or not the low/high CC value range affects bot Y and Z or neither Y and Z for low row XYZ mode.
 
 ## Piecewise Cubic Curve
 
