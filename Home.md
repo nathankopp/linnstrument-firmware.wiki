@@ -1,3 +1,5 @@
+# Nathan's Linnstrument Firmware Customizations
+
 # Goals
 
 I've modified the Linnstrument fimrware to achieve the following goals:
