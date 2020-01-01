@@ -66,6 +66,8 @@ The Loudness/Z parameter suffers less from this problem, because a 10-bit number
 
 The second downside is that these curves allow "sloppy" playing.  I argue that this improves the playability of the instrument, making it more accessible to beginners.
 
+A third downside is a potentially-confusing user experience. There are now two independent places where the user configures the pressure response curve. The user can choose a global sensitivity curve (low, medium, high), and secondly the can choose the shape (linear, cubic, and after-touch) of the output curve. This might be confusing for some users.  Also, this currently creates an incompatible redundancy with the global aftertouch setting.
+
 
 ## Other Considerations
 
