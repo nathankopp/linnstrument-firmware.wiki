@@ -2,7 +2,7 @@
 
 # Goals
 
-I've modified the Linnstrument fimrware to achieve the following goals:
+I've modified the firmware on my Linnstrument to achieve the following goals:
 
 1. [Improve how Z expression (pressure) interacts with note attack and release](https://github.com/nathankopp/linnstrument-firmware/wiki/Improve-Z-Expression-Attack-and-Release)
 2. [Improve playability for beginners by making the instrument more forgiving](https://github.com/nathankopp/linnstrument-firmware/wiki/Improve-Expression-Playability-for-Beginners)
