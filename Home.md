@@ -6,6 +6,6 @@ I've modified the firmware on my Linnstrument to achieve the following goals:
 
 1. [Improve how Loudness/Z expression (pressure) interacts with note attack and release](https://github.com/nathankopp/linnstrument-firmware/wiki/Improve-Z-Expression-Attack-and-Release)
 2. [Improve playability for beginners by making the instrument more forgiving for Timbre/Y and Loudness/Z](https://github.com/nathankopp/linnstrument-firmware/wiki/Improve-Expression-Playability-for-Beginners)
-3. [Improve visual feedback of animations](https://github.com/nathankopp/linnstrument-firmware/wiki/Improve-Visual-Feedback)
+3. [Improve visual feedback of Y and Z using the played-note animations](https://github.com/nathankopp/linnstrument-firmware/wiki/Improve-Visual-Feedback)
 
 
