@@ -31,7 +31,7 @@ For my Linnstrument, this results in much more consistency of velocities when I'
 
 In the standard Linnstrument firmware, a Loudness/Z value of zero is sent just prior to sending the note-on message, and the actual Loudness/Z value is sent after the note-on message.  This can also lead to a dulled attack, since the note starts playing before the gain value has been set to the initial value.  The actual result depends on how quicklky the software instrument processes the actual Loudness/Z and whether or not the software instrument performs its own slewing from the initial zero value to the secondary actual value.
 
-To address this, the actual (non-zero) initial pressure value is sent both immediately before and immediately after the note-on message.
+To address this, the actual (non-zero) initial pressure value is sent both immediately before and immediately after the note-on message. (Specifically for the note-on message, the new logic also bypasses and older check that skipped sending loudness if the new value matched the last-sent value for the channel, so that we always send loudness just before and just after note-on. In practice, this helps for some synths, and does not greatly increase the data throughput of the Linnstrument, since it only impacts note-on events.)
 
 ## Velocity-to-Volume
 
