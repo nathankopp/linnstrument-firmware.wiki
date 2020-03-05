@@ -18,7 +18,9 @@ The new calculation simply calculates the maximum pressure that happens during t
 
 In my testing, the resulting velocities are much more consistent and predictable velocity values for notes.  I find it easier to play the desired velocity, for both low and high velocities.
 
-Latency for new notes might be slightly higher when compared to original firmware, but it seems pretty responsive to me.  I'd love to get some feedback on this one.
+Latency for note-on messages might be slightly higher when compared to original firmware, but I don't notice any lag when playing virtual piano samples.
+
+Overall, to me the velocity response for this new calculation "feels" much better, so I consider it to be an improvement. I'm curious if others agree, or if they prefer the original
 
 # Technical Notes
 
