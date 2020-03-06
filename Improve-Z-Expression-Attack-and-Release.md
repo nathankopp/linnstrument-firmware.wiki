@@ -22,9 +22,9 @@ This is fixed by resetting the "previous" values for the cell when a new note is
 
 ## Improved Velocity Consistency
 
-I've experienced some inconsistency of note velocities when using the velocity calculation of the standard firmware (v 2.22). Occasionally, the official formula creates velocity values that are much too small. To improve the situation (at least for my Linnstrument 128 device), I've implemented a minor change where the current pressure measured at note-on time is used as a lower limit for the note velocity.  In other words, new_velocity = max( old_velocity, velocity_from_pressure), where velocity_from_pressure = pressure*1.25.  The constant 1.25 is just a guess. Probably a better value can be found with more experimentation.
+I've experienced some inconsistency of note velocities when using the velocity calculation of the standard firmware (v 2.22). Occasionally, the official formula creates velocity values that are much too small.
 
-For my Linnstrument, this results in much more consistency of velocities when I'm tapping out repeated notes on the same pad.
+I've addressed this in more detail in the page: [New Velocity Calculation](https://github.com/nathankopp/linnstrument-firmware/wiki/New-Velocity-Calculation).
 
 ## Send Pressure Before Note-On
 
