@@ -12,8 +12,7 @@ I've made a few changes to allow the Linnstrument to work with fast-attack sound
 
 1. Reset cell's pressure slew before starting new note
 2. Improved velocity consistency
-3. Velocity-to-Volume
-4. Pressure Attack Curve
+3. Send Pressure Before Note-On
 
 ## Reset cell's slew before starting new note
 
@@ -33,21 +32,12 @@ In the standard Linnstrument firmware, a Loudness/Z value of zero is sent just p
 
 To address this, the actual (non-zero) initial pressure value is sent both immediately before and immediately after the note-on message. (Specifically for the note-on message, the new logic also bypasses and older check that skipped sending loudness if the new value matched the last-sent value for the channel, so that we always send loudness just before and just after note-on. In practice, this helps for some synths, and does not greatly increase the data throughput of the Linnstrument, since it only impacts note-on events.)
 
-## Velocity-to-Volume
+## Older Attempts
 
-The Linnstrument's hit-detection code is very fast. By calcuating the slope (derivative) of the pressure change, the Linnstrument accurately estimates the velocity without needing to wait for maximum pressure. This produces quick response, ut it also means that the Z pressure sometimes has not yet reached musician's intended value at the time that "note-on" is sent.  This can also lead to dulled attacks.
+In past versions of this custom firmware, I implemented two additional changes, which I have since undone.  It turns out that the slewing issue (see point 1 above) was the root cause of most of the problems.
 
-To address this, the calculated velocity value is used to estimate the desired pressure for the first moments of the note, as defined by the pressure attack curve (below).
-
-## Pressure Attack Curve
-
-Using velocity to estimate pressure works well for the initial attack, but eventually we need to actually use the real pressure.
-
-1. For the first stage (currently 50ms), if the value is over 50%, always use the maximum pressure that was detected during the first stage.  The pressure estimated from velocity is also considered for choosing the max.
-2. For the second stage (currently 100ms), interpolate to the current pressure (if we used a max during the first stage).
-3. For the remaining note duration, simply use the current pressure.
-
-Note: if the pressure is under 50%, the attack curve is not used.
+1. Velocity-to-Volume
+2. Pressure Attack Curve
 
 # Release
 
@@ -57,10 +47,10 @@ In the standard Linnstrument firmware, changes to Loudness/Z are sent very rapid
 
 Two changes were made to the release behavior.
 
-1. Do not reset pressure to zero upon note release
+1. Optional: Do not reset pressure to zero upon note release.  This is selected by tapping on the cell in row 3 in the Loudness/Z column. If this cell is illuminated, then the Linnstrument will NOT send a pressure zero message upon note release. If this cell is not illuminated, the Linnstrument WILL send pressure zero upon not release (which matches the behavior of the standard firmware).
 2. Reduce the slew rate for Loudness/Z when the value is decreasing, and further reduce the slew rate when the value is decreasing and below 50%.
 
-Combined, this voids setting the Loudness/Z parameter to zero during note release.
+Combined, this avoids setting the Loudness/Z parameter to zero during note release.  Note that the first behavior change is OPTIONAL, because for some synths, leaving the aftertouch value at non-zero for note-off can have a negative effect on the next note played.
 
 ## Considerations
 
