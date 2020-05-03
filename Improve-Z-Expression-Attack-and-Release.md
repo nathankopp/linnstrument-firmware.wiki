@@ -47,7 +47,7 @@ In the standard Linnstrument firmware, changes to Loudness/Z are sent very rapid
 
 Two changes were made to the release behavior.
 
-1. Optional: Do not reset pressure to zero upon note release.  This is selected by tapping on the cell in row 3 in the Loudness/Z column. If this cell is illuminated, then the Linnstrument will NOT send a pressure zero message upon note release. If this cell is not illuminated, the Linnstrument WILL send pressure zero upon not release (which matches the behavior of the standard firmware).
+1. Optional (default ON): Reset pressure to zero upon note release.  This is toggled by tapping on the cell in row 3 in the Loudness/Z column. If this cell is NOT illuminated, then the Linnstrument will NOT send a pressure zero message upon note release. If this cell is illuminated (default), the Linnstrument WILL send pressure zero upon not release (which matches the behavior of the standard firmware).
 2. Reduce the slew rate for Loudness/Z when the value is decreasing, and further reduce the slew rate when the value is decreasing and below 50%.
 
 Combined, this avoids setting the Loudness/Z parameter to zero during note release.  Note that the first behavior change is OPTIONAL, because for some synths, leaving the aftertouch value at non-zero for note-off can have a negative effect on the next note played.
