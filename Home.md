@@ -11,6 +11,6 @@ I've modified the firmware on my Linnstrument to achieve the following goals:
 5. [Additional slewing (smoothing) for pitch=bend, timbre, and loudness](https://github.com/nathankopp/linnstrument-firmware/wiki/Additional-slewing-(smoothing)-for-pitch-bend,-timbre,-and-loudness)
 
 
-
+Here are the new options in the per-split settings page.  Changed pads are highlighted in green.
 ![customized per-split settings](https://raw.githubusercontent.com/nathankopp/linnstrument-doc-files/master/img/per-split-settings.jpg)
 
